@@ -37,7 +37,7 @@
       "url": "https://ko-fi.com/logue"
     }
   ],
-  "style": "dist/vuetify-swatches.css",
+  "style": "dist/style.css",
   "files": [
     "dist",
     "src/components/VSwatches.vue"
@@ -71,7 +71,7 @@
     },
     "./umd": "./dist/index.umd.js",
     "./iife": "./dist/index.iife.js",
-    "./dist/style.css": "./dist/vuetify-swatches.css",
+    "./dist/style.css": "./dist/style.css",
     "./package.json": "./package.json"
   },
   "scripts": {
@@ -106,13 +106,14 @@
     "@eslint-community/eslint-plugin-eslint-comments": "^4.8.1",
     "@eslint/markdown": "^9.0.0",
     "@mdi/font": "^7.4.47",
-    "@playwright/test": "^1.65.1",
+    "@playwright/test": "^1.65.2",
     "@tsconfig/node-lts": "^26.0.1",
     "@types/jsdom": "^30.0.0",
-    "@types/node": "^26.6.6",
+    "@types/node": "^26.6.11",
     "@typescript/native": "npm:typescript@^7.0.2",
-    "@vitejs/plugin-vue": "^6.0.11",
+    "@vitejs/plugin-vue": "^6.1.1",
     "@vitest/coverage-v8": "catalog:",
+    "@vue/language-core": "^3.3.14",
     "@vue/test-utils": "^2.6.0",
     "@vue/tsconfig": "^0.9.1",
     "eslint-config-vuetify": "^4.7.2",
@@ -134,7 +135,7 @@
     "vite-plugin-vuetify": "^2.1.3",
     "vite-plus": "catalog:",
     "vitest": "catalog:",
-    "vize": "^0.793.0",
+    "vize": "^0.839.0",
     "vue-codemirror6": "^1.8.2"
   },
   "peerDependencies": {
@@ -144,7 +145,7 @@
   "engines": {
     "node": "^20.19.0 || >=22.12.0"
   },
-  "packageManager": "pnpm@12.23.0",
+  "packageManager": "pnpm@12.26.0",
   "stackblitz": {
     "startCommand": "pnpm run test:unit"
   }

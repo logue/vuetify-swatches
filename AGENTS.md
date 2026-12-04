@@ -11,7 +11,7 @@ This is a Vue 3 + TypeScript starter project using Vite+. Repository configurati
 
 Check `package.json` for exact tool versions. Vite+ documentation is available in `node_modules/vite-plus/docs` or at <https://viteplus.dev/guide/>.
 
-**Last updated**: 2026-11-14
+**Last updated**: 2026-12-04
 
 ### TypeScript
 
@@ -84,3 +84,69 @@ If this file conflicts with executable configuration, follow the configuration a
 - Include a reason when disabling lint rules in comments (enforced by `eslint-comments/require-description`).
 - Use pnpm for package operations. `minimumReleaseAge: 0` in `pnpm-workspace.yaml` is intentional; keep it to avoid auto-injected `minimumReleaseAgeExclude` entries.
 - Only create commits or branches when requested.
+
+## Testing
+
+This project uses **Vitest** for testing.
+
+### Running Tests
+
+- `pnpm run test` - Run all tests
+- `pnpm run test:watch` - Run tests in watch mode
+
+### Test Structure & Naming
+
+Tests are co-located with source code in `__tests__/` directories:
+
+```plain
+src/
+  components/
+    Button.ts
+    __tests__/
+      Button.spec.ts
+  utils/
+    helpers.ts
+    __tests__/
+      helpers.spec.ts
+```
+
+Naming convention:
+
+- Test files: `[SourceFile].spec.ts`
+- Co-location makes tests easy to find and maintain
+
+### Test Code Style
+
+- Use descriptive test names
+- Group related tests with `describe`
+- Use `it` or `test` for individual cases
+- Clean up resources after tests (`afterEach`, `afterAll`)
+- Follow the same TypeScript rules as non-test code
+
+## Markdown Generation
+
+When generating markdown (documentation, AGENTS.md, etc.):
+
+- **Preserve code formatting**: `__` should NOT be converted to bold
+  within inline code or code blocks
+- Use backticks for inline code: `` `__tests__` ``
+- Code blocks will preserve literal `__` as-is
+- This applies to Node.js globals (`__dirname`, `__filename`)
+  and directory names (`__tests__`, `__mocks__`, etc.)
+
+Example:
+
+- ✓ Tests in `` `__tests__` `` directories
+- ✗ Tests in `**tests**` directories (incorrect)
+
+## Git & PR Rules
+
+- Commit messages follow [**Conventional Commits**](https://www.conventionalcommits.org/):
+  ```
+  feat(auth): add JWT refresh token rotation
+  fix(api): handle 429 rate limit with exponential backoff
+  docs: update README setup instructions
+  ```
+- PRs should be focused on a single purpose; aim for diffs under ~400 lines.
+- Minimum **1 approving review** required before merging to `master`.
+- PR description must include: what changed, how to test, and screenshots if UI is affected.

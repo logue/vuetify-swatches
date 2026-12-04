@@ -6,13 +6,32 @@ import { defineConfig, type UserConfig, configDefaults, LibraryFormats } from 'v
 
 import { visualizer } from 'rollup-plugin-visualizer';
 import { checker } from 'vite-plugin-checker';
+import dts from 'vite-plugin-dts';
 import vueDevTools from 'vite-plugin-vue-devtools';
 import vuetify, { transformAssetUrls } from 'vite-plugin-vuetify';
 
 const pkg = JSON.parse(readFileSync('./package.json', 'utf-8')) as {
   name: string;
+  description: string;
+  author: {
+    name: string;
+    email: string;
+  };
+  license: string;
   version: string;
+  homepage: string;
 };
+
+const bannerText = `/**
+* ${pkg.name}
+*
+* @description ${pkg.description}
+* @author ${pkg.author.name} <${pkg.author.email}>
+* @license ${pkg.license}
+* @version ${pkg.version}
+* @see {@link ${pkg.homepage}}
+*/
+`;
 
 const IGNORE_PATTERNS = [
   // AI agents skill docs.
@@ -74,6 +93,17 @@ export default defineConfig(({ command, mode }): UserConfig => {
           transformAssetUrls
         }
       }),
+      ...(command === 'build' && mode !== 'docs'
+        ? [
+            dts({
+              processor: 'vue',
+              tsconfigPath: './tsconfig.app.json',
+              outDirs: 'dist',
+              entryRoot: 'src',
+              include: ['env.d.ts', 'src/**/*']
+            })
+          ]
+        : []),
       vueDevTools(),
       // vite-plugin-checker
       // https://github.com/fi3ework/vite-plugin-checker
@@ -110,7 +140,8 @@ export default defineConfig(({ command, mode }): UserConfig => {
               entry: fileURLToPath(new URL('./src/index.ts', import.meta.url)),
               name: 'VSwatches',
               formats: ['umd', 'es', 'cjs', 'iife'] as LibraryFormats[],
-              fileName: (format: string) => `index.${format}.js`
+              fileName: (format: string) => `index.${format}.js`,
+              cssFileName: 'style'
             },
       // Build Target
       // https://vitejs.dev/config/build-options.html#build-target
@@ -120,27 +151,14 @@ export default defineConfig(({ command, mode }): UserConfig => {
       minify: 'oxc',
       // Rollup Options
       // https://vitejs.dev/config/build-options.html#build-rollupoptions
-      rollupOptions: {
+      rolldownOptions: {
+        external: (id: string) => /^(vue|vuetify)(\/|$)/.test(id),
         output: {
-          manualChunks: (id: string) => {
-            // Split external library from transpiled code.
-            if (id.includes('/node_modules/vuetify') || id.includes('/node_modules/@mdi')) {
-              // Split Vuetify before vue.
-              return 'vuetify';
-            }
-            if (
-              id.includes('/node_modules/@vue/') ||
-              id.includes('/node_modules/vue') ||
-              id.includes('/node_modules/pinia') ||
-              id.includes('/node_modules/destr/') || // pinia-plugin-persistedstate uses destr.
-              id.includes('/node_modules/deep-pick-omit/') // pinia-plugin-persistedstate uses deep-pick-omit.
-            ) {
-              // Combine Vue and Pinia into a single chunk.
-              // This is because Pinia is a state management library for Vue.
-              return 'vue';
-            }
-
-            return 'vendor';
+          postBanner: bannerText,
+          globals: {
+            vue: 'Vue',
+            'vuetify/components': 'Vuetify',
+            'vuetify/util/colors': 'Vuetify'
           },
           plugins: [
             mode === 'analyze'
@@ -151,11 +169,7 @@ export default defineConfig(({ command, mode }): UserConfig => {
                   filename: 'dist/stats.html'
                 })
               : undefined
-          ]
-        }
-      },
-      rolldownOptions: {
-        output: {
+          ],
           minify: {
             compress: {
               // Drop console when production build.

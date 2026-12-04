@@ -8,7 +8,7 @@ import dts from 'vite-plugin-dts';
 export default defineConfig({
   plugins: [
     dts({
-      processor: 'ts',
+      processor: 'vue',
       tsconfigPath: './tsconfig.app.json',
       outDirs: 'dist/presets',
       entryRoot: 'src/presets',

@@ -5,7 +5,6 @@
     "oxc.oxc-vscode",
     "vitest.explorer",
     "Vue.volar",
-    "vuetifyjs.vuetify-vscode",
     "VoidZero.vite-plus-extension-pack"
   ],
   "unwantedRecommendations": ["biomejs.biome", "dbaeumer.vscode-eslint"]
