@@ -152,7 +152,7 @@ export default defineConfig(({ command, mode }): UserConfig => {
       // Rollup Options
       // https://vitejs.dev/config/build-options.html#build-rollupoptions
       rolldownOptions: {
-        external: (id: string) => /^(vue|vuetify)(\/|$)/.test(id),
+        external: mode === 'docs' ? undefined : (id: string) => /^(vue|vuetify)(\/|$)/.test(id),
         output: {
           postBanner: bannerText,
           globals: {
