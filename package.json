@@ -72,11 +72,13 @@
     "./umd": "./dist/index.umd.js",
     "./iife": "./dist/index.iife.js",
     "./dist/style.css": "./dist/style.css",
+    "./annealer.yaml": "./annealer.yaml",
     "./package.json": "./package.json"
   },
   "scripts": {
     "dev": "vp dev --open",
     "lint": "run-s lint:*",
+    "lint:annealer": "anyl --write .",
     "lint:check": "vize lint --type-aware",
     "lint:oxlint": "vp lint --fix",
     "lint:oxfmt": "vp fmt",
@@ -99,32 +101,33 @@
     "prepare": "vp config && pnpm run skills:install"
   },
   "dependencies": {
-    "es-toolkit": "^1.53.2"
+    "es-toolkit": "^1.54.0"
   },
   "devDependencies": {
     "@codemirror/lang-vue": "^0.1.3",
     "@eslint-community/eslint-plugin-eslint-comments": "^4.8.1",
     "@eslint/markdown": "^9.0.0",
     "@mdi/font": "^7.4.47",
-    "@playwright/test": "^1.65.2",
+    "@playwright/test": "^1.66.1",
     "@tsconfig/node-lts": "^26.0.1",
     "@types/jsdom": "^30.0.0",
-    "@types/node": "^26.6.11",
-    "@typescript/native": "npm:typescript@^7.0.2",
-    "@vitejs/plugin-vue": "^6.1.1",
+    "@types/node": "^26.6.12",
+    "@typescript/native": "npm:typescript@^7.1.2",
+    "@vitejs/plugin-vue": "^6.1.2",
     "@vitest/coverage-v8": "catalog:",
-    "@vue/language-core": "^3.3.14",
+    "@vue/language-core": "^3.4.3",
     "@vue/test-utils": "^2.6.0",
     "@vue/tsconfig": "^0.9.1",
+    "annealer": "^0.4.1",
     "eslint-config-vuetify": "^4.7.2",
-    "eslint-plugin-playwright": "^2.12.2",
+    "eslint-plugin-playwright": "^2.12.3",
     "eslint-plugin-security": "^4.2.1",
     "eslint-plugin-vuetify": "^2.7.3",
-    "jsdom": "^31.0.1",
+    "jsdom": "^31.3.0",
     "npm-run-all2": "^9.1.0",
-    "rimraf": "^6.1.4",
+    "rimraf": "^6.1.5",
     "rollup-plugin-visualizer": "^7.3.0",
-    "sass-embedded": "^1.108.2",
+    "sass-embedded": "^2.2.0",
     "taze": "^21.3.0",
     "typescript": "npm:@typescript/typescript6@^6.0.2",
     "vite": "catalog:",
@@ -135,8 +138,8 @@
     "vite-plugin-vuetify": "^2.1.3",
     "vite-plus": "catalog:",
     "vitest": "catalog:",
-    "vize": "^0.839.0",
-    "vue-codemirror6": "^1.8.2"
+    "vize": "^0.919.0",
+    "vue-codemirror6": "^1.9.0"
   },
   "peerDependencies": {
     "vue": ">=3.5",
@@ -145,7 +148,7 @@
   "engines": {
     "node": "^20.19.0 || >=22.12.0"
   },
-  "packageManager": "pnpm@12.26.0",
+  "packageManager": "pnpm@12.30.1",
   "stackblitz": {
     "startCommand": "pnpm run test:unit"
   }

@@ -1,0 +1,45 @@
+# yaml-language-server: $schema=https://github.com/logue/annealer/raw/refs/heads/main/crates/annealer/schema/profile.schema.json
+#
+# annealer rules for the `<code-mirror>` tag.
+#
+# Builds on the built-in `vue` profile, so it can be used as is:
+#
+#   anyl --profile node_modules/vue-codemirror6/annealer.yaml --write "src/**/*.vue"
+#
+# annealer cannot limit groups to a tag yet, so standard HTML attributes
+# (`placeholder`, `readonly`, `disabled`, `wrap`, `lang`) are deliberately not
+# listed here. They keep the order of the built-in profile on every tag.
+schemaVersion: 1
+name: vuetify-swatches
+description: Attribute order for the <v-swatches> tag of vuetify-swatches.
+extends: vue
+
+groups:
+  # Document
+  - name: vuetify-swatches-value
+    match: [model-value]
+    after: class
+
+  # Base setup
+  - name: vuetify-swatches-setup
+    match: [swatches, transpose]
+    sort: listed
+    before: other
+
+  # Appearance and UI text
+  - name: vuetify-swatches-appearance
+    match:
+      [
+        size,
+        icon,
+        icon-size,
+        variant,
+        border,
+        rounded,
+        elevation,
+        inline,
+        tooltip,
+        tooltip-location
+      ]
+    sort: listed
+    before: other
