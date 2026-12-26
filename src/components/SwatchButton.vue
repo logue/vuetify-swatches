@@ -2,7 +2,7 @@
 import { VBtn, VIcon, VTooltip } from 'vuetify/components';
 import colors from 'vuetify/util/colors';
 
-import type { SwatchButtonProps } from '@/types/SwatchButtonProps.d.ts';
+import type { SwatchButtonProps } from '@/types/SwatchButtonProps';
 const {
   color,
   isSelected = false,

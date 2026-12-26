@@ -38,6 +38,9 @@ jobs:
       - name: Install dependencies 🧩
         run: pnpm install --frozen-lockfile
 
+      - name: Type check 🔍
+        run: pnpm run type-check
+
       - name: Build application 🔧
         run: pnpm run build:docs
 
