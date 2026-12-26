@@ -39,6 +39,7 @@
   ],
   "style": "dist/style.css",
   "files": [
+    "annealer.yaml",
     "dist",
     "src/components/VSwatches.vue"
   ],
