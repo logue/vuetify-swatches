@@ -30,7 +30,7 @@ pnpm build       # Run type-check and production build (project script)
 pnpm lint        # Run vize lint, Oxlint, and Oxfmt (project script)
 vp test run      # Run unit tests once (project script: pnpm test:run)
 pnpm test:e2e    # Run Playwright end-to-end tests
-pnpm type-check  # Run vize check (tsconfig.app.json)
+pnpm type-check  # Run vize check (tsconfig.app.json, tsconfig.docs.json)
 ```
 
 Use `vp toolchain` to inspect tool versions and relationships, or `vp toolchain <tool>` for a specific tool. Use `vp why <package>` to inspect why a package is installed. Run `vp <command> --help` for command-specific options.

@@ -95,7 +95,7 @@
     "clean": "rimraf dist",
     "clean:hard": "rimraf dist node_modules/.tmp node_modules/.vite node_modules/.vite-tmp",
     "build-only": "vp build",
-    "type-check": "vize check --tsconfig tsconfig.app.json",
+    "type-check": "vize check --tsconfig tsconfig.app.json && vize check --tsconfig tsconfig.docs.json",
     "skills:install": "pnpm dlx skills@1.11.0 install --frozen-lockfile",
     "skills:check": "pnpm dlx skills@1.11.0 check",
     "skills:update": "pnpm dlx skills@1.11.0 update -p",
