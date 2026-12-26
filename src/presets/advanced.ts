@@ -1,5 +1,7 @@
 import colors from 'vuetify/util/colors';
 
+import type { SwatchesProp } from '@/types/VSwatchesColor';
+
 /**
  * Advanced Material Design color palette with all color variations
  * Contains lighten and darken variations for each color
@@ -234,4 +236,4 @@ export const advancedPalette = [
     colors.grey.darken3,
     colors.grey.darken4
   ]
-] as const;
+] as const satisfies SwatchesProp;

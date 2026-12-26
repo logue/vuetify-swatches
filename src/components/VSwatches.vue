@@ -8,7 +8,7 @@ import colors from 'vuetify/util/colors';
 
 import SwatchButton from './SwatchButton.vue';
 
-import type { VSwatchesProps } from '@/types/VSwatchesProps.d.ts';
+import type { VSwatchesProps } from '@/types/VSwatchesProps';
 
 /** Props */
 const {

@@ -5,7 +5,7 @@ import { vue } from '@codemirror/lang-vue';
 import CodeMirror from 'vue-codemirror6';
 import { useTheme } from 'vuetify';
 // eslint-disable-next-line import-x/no-relative-parent-imports -- This is a demo file, and the relative import is acceptable.
-import VSwatches from 'vuetify-swatches';
+import VSwatches, { type SwatchesProp } from 'vuetify-swatches';
 
 import { basicPalette, advancedPalette } from '@/presets';
 
@@ -22,7 +22,7 @@ const color4: Ref<string> = ref('#ffffff');
 const color5: Ref<string> = ref('#ffffff');
 const color6: Ref<string> = ref('#ffffff');
 
-const palette = [
+const palette: SwatchesProp = [
   ['#ffb7b7', '#ffdbb7', '#ffffb7', '#b7ffb7', '#b7ffff', '#b7b7ff', '#ffb7ff', '#ffffff'],
   ['#ff5555', '#ffa555', '#ffff55', '#55ff55', '#55ffff', '#5555ff', '#ff55ff', '#aaaaaa'],
   ['#ff0000', '#ff7f00', '#ffff00', '#00ff00', '#00ffff', '#0000ff', '#ff00ff', '#555555'],
@@ -114,7 +114,7 @@ const selected = ref('#ffffff');
             <v-col>
               This is inline swatches:
               <v-swatches v-model="color2" :swatches="basicPalette" inline />
-              <v-text-field v-model="color2" label="Result" inline />
+              <v-text-field v-model="color2" label="Result" />
             </v-col>
           </v-row>
         </section>
@@ -183,11 +183,11 @@ const selected = ref('#ffffff');
                 <pre>
 &lt;script setup&gt;
 import { ref } from 'vue';
-import VSwatches from 'vuetify-swatches';
+import VSwatches, { type SwatchesProp } from 'vuetify-swatches';
 
 const selected = ref('#ffffff');
 
-const palette = [
+const palette: SwatchesProp = [
   [
     '#ffb7b7',
     '#ffdbb7',

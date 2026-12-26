@@ -1,5 +1,7 @@
 import colors from 'vuetify/util/colors';
 
+import type { SwatchesProp } from '@/types/VSwatchesColor';
+
 /**
  * Basic Material Design color palette
  * Contains base colors from Material Design color system
@@ -27,4 +29,4 @@ export const basicPalette = [
     colors.deepOrange.base
   ],
   [colors.brown.base, colors.blueGrey.base, colors.grey.base]
-] as const;
+] as const satisfies SwatchesProp;
