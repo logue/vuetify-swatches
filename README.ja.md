@@ -11,7 +11,7 @@
 
 ![demo](https://user-images.githubusercontent.com/480173/156681882-d3d5e868-ba9a-4a34-9e75-08272d39da64.gif)
 
-Vuetify 3 向けのカラースウォッチコンポーネントです。
+Vuetify 4 向けのカラースウォッチコンポーネントです。
 
 このプロジェクトは [saintplay の vue-swatches](https://saintplay.github.io/vue-swatches/) を
 [Vuetify](https://vuetifyjs.com/) ベースで再構築したものです。
@@ -19,7 +19,7 @@ Vuetify 3 向けのカラースウォッチコンポーネントです。
 
 ## 対応バージョン
 
-- `2.x`: Vuetify 3（現行）
+- `2.x`: Vuetify 4（現行）
 - `1.x`: Vuetify 2
 
 `2.x` は破壊的変更を含み、`swatches` プロパティが必須です。

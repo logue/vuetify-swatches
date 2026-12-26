@@ -11,14 +11,14 @@
 
 ![demo](https://user-images.githubusercontent.com/480173/156681882-d3d5e868-ba9a-4a34-9e75-08272d39da64.gif)
 
-A color swatch component for Vuetify 3.
+A color swatch component for Vuetify 4.
 
 This project is a Vuetify-based remake of [saintplay's vue-swatches](https://saintplay.github.io/vue-swatches/).
 It keeps the API simple while fitting naturally into Vuetify UI patterns.
 
 ## Compatibility
 
-- `2.x`: Vuetify 3 (current)
+- `2.x`: Vuetify 4 (current)
 - `1.x`: Vuetify 2
 
 `2.x` contains breaking changes and requires the `swatches` prop.
